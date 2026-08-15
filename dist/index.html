@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Distribuidora de setas frescas: champiñones, orellanas y crimini en presentaciones de 250 g, 500 g y 1 kg, empacados al vacío. Pedidos por WhatsApp y entrega local."
+    />
+    <meta name="theme-color" content="#0A1610" />
+    <title>Distribuidora Setas · Champiñones, Orellanas y Crimini frescos</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("setas-theme");
+          var theme = stored
+            ? stored
+            : window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Raleway:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="/assets/index-D3MMrkkj.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CnAbh5RA.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+
+    <!-- ===== SVG SPRITE (símbolos reutilizables) ===== -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none" aria-hidden="true">
+      <symbol id="logo-mushroom" viewBox="0 0 32 32">
+        <path d="M16 3.5C8.2 3.5 2.6 9.3 2.6 17.3h6.2c0 .9-.7 1.5-1.5 1.5 1.6 5 4.6 8 8.7 8s7.1-3 8.7-8c-.8 0-1.5-.6-1.5-1.5h6.2c0-8-5.6-13.8-13.4-13.8Z" fill="currentColor"/>
+        <circle cx="10.5" cy="12.5" r="1.6" fill="#fff" opacity=".35"/>
+        <circle cx="22" cy="10.5" r="1.1" fill="#fff" opacity=".3"/>
+      </symbol>
+
+      <symbol id="mush-champignon" viewBox="0 0 120 120">
+        <ellipse cx="60" cy="50" rx="37" ry="25" fill="#D9C9A3"/>
+        <path d="M23 50 C23 38 40 29 60 29 C80 29 97 38 97 50 C97 58 86 63 60 63 C34 63 23 58 23 50 Z" fill="#F6F1E2"/>
+        <path d="M34 66 Q60 76 86 66" stroke="#CDBB93" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M54 65 h12 v28 c0 6 -4 8 -12 8 c-8 0 -12 -3 -12 -8 Z" fill="#EFE7D2"/>
+        <path d="M48 70 h24" stroke="#D9C9A3" stroke-width="2.5" stroke-linecap="round"/>
+      </symbol>
+
+      <symbol id="mush-orellana" viewBox="0 0 120 120">
+        <path d="M22 80 C18 46 42 20 74 20 C91 20 101 29 101 43 C101 61 80 73 60 73 C46 73 33 76 22 80 Z" fill="#E7C9A0"/>
+        <path d="M34 74 C34 50 56 34 78 36" stroke="#F7E3C4" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <path d="M26 78 C28 60 46 44 68 44" stroke="#DDB382" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M30 82 c7 8 9 16 8 22 c-1 6 -7 7 -12 4 c-7 -4 -9 -12 -6 -22 c1 -3 7 -5 10 -4 Z" fill="#D9AE7E"/>
+      </symbol>
+
+      <symbol id="mush-crimini" viewBox="0 0 120 120">
+        <path d="M23 54 C23 38 40 28 60 28 C80 28 97 38 97 54 C97 64 84 70 60 70 C36 70 23 64 23 54 Z" fill="#7A5540"/>
+        <path d="M34 72 Q60 82 86 72" stroke="#5C3B29" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M54 70 h12 v28 c0 6 -4 8 -12 8 c-8 0 -12 -3 -12 -8 Z" fill="#EFE7D2"/>
+        <path d="M26 46 c5 -3 12 -4 18 -3 M77 34 c6 2 12 6 14 11 M90 50 c2 7 -1 12 -5 16" stroke="#5C3B29" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55"/>
+      </symbol>
+
+      <symbol id="icon-check" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m8.5 12.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-leaf" viewBox="0 0 24 24"><path d="M20 4C12 4 5 10 5 17c0 2 1 3 3 3 7 1 13-6 13-16Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M5 20C9 14 13 9 20 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="icon-snowflake" viewBox="0 0 24 24"><path d="M12 2v20M4.2 6.5l15.6 11M19.8 6.5l-15.6 11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="m7 4 1 4 4 1M17 20l-1-4-4-1M20 7l-4 1-1 4M4 17l4-1 1-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+      <symbol id="icon-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m3 13 9 5 9-5M3 17l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 13V9M10 2h4M12 5V2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="icon-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 19.5c0-3.2 2.5-5.2 5.5-5.2s5.5 2 5.5 5.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="17.2" cy="9" r="2.7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.8 14.6c2.8.4 4.7 2 4.7 4.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="icon-chat" viewBox="0 0 24 24"><path d="M4 5h16v11h-7l-4 3.5V16H4V5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 10h.01M12 10h.01M16 10h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+      <symbol id="icon-box" viewBox="0 0 24 24"><path d="M12 2 20 6v12l-8 4-8-4V6l8-4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 6l8 4 8-4M12 10v12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-truck" viewBox="0 0 24 24"><path d="M2.5 5h11.5v11H2.5V5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 9.5h4l3 3.5v3H14v-6.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7" cy="18.5" r="1.8" fill="currentColor"/><circle cx="17" cy="18.5" r="1.8" fill="currentColor"/></symbol>
+      <symbol id="icon-store" viewBox="0 0 24 24"><path d="M3 8l2-4h14l2 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 8h18v2.5a3 3 0 0 1-3 3 3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-3-3V8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 20v-5h8v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-chefhat" viewBox="0 0 24 24"><path d="M7 15a5 5 0 0 1 2-9.7A4.2 4.2 0 0 1 17 5.3 5 5 0 0 1 19 15Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 15h12v4.5H6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 15v2M12 15v2M15 15v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="icon-home" viewBox="0 0 24 24"><path d="m4 11 8-7.5L20 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 9.5V20h12V9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 20v-5.5h4V20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M21.5 12h-2.2M4.7 12H2.5M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6M18.7 18.7l-1.6-1.6M6.9 6.9 5.3 5.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20 14.2A8.5 8.5 0 1 1 9.8 4 6.8 6.8 0 0 0 20 14.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+      <symbol id="icon-phone" viewBox="0 0 24 24"><path d="M5 4h4l1.5 4.5-2.2 1.6a12 12 0 0 0 5.6 5.6l1.6-2.2L20 15v4a1.6 1.6 0 0 1-1.8 1.6C10 19.8 4.2 14 3.4 5.8A1.6 1.6 0 0 1 5 4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="icon-chef" viewBox="0 0 24 24"><path d="M7 15a5 5 0 0 1 2-9.7A4.2 4.2 0 0 1 17 5.3 5 5 0 0 1 19 15Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 15h12v4.5H6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 15v2M12 15v2M15 15v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    </svg>
+
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#inicio" aria-label="Distribuidora Setas, inicio">
+          <svg class="brand-mark" aria-hidden="true"><use href="#logo-mushroom" /></svg>
+          <span class="brand-text">
+            <span class="brand-name">Distribuidora Setas</span>
+            <span class="brand-tag">Setas frescas · Empacado al vacío</span>
+          </span>
+        </a>
+
+        <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+          <ul class="nav-list">
+            <li><a href="#productos">Productos</a></li>
+            <li><a href="#beneficios">Beneficios</a></li>
+            <li><a href="#como-pedir">Cómo pedir</a></li>
+            <li><a href="#clientes">Quiénes somos</a></li>
+            <li class="nav-cta-mobile">
+              <a class="btn btn-wa" id="cta-nav-mobile" href="#" target="_blank" rel="noopener">
+                <svg class="ic" aria-hidden="true"><use href="#icon-phone" /></svg>
+                Cotiza por WhatsApp
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            class="icon-btn theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-pressed="false"
+            aria-label="Cambiar a modo oscuro"
+          >
+            <svg class="ic icon-moon" aria-hidden="true"><use href="#icon-moon" /></svg>
+            <svg class="ic icon-sun" aria-hidden="true"><use href="#icon-sun" /></svg>
+          </button>
+          <a class="btn btn-wa btn-compact" id="cta-header" href="#" target="_blank" rel="noopener">
+            <svg class="ic" aria-hidden="true"><use href="#icon-phone" /></svg>
+            WhatsApp
+          </a>
+          <button
+            class="icon-btn nav-toggle"
+            id="nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="site-nav"
+            aria-label="Abrir menú"
+          >
+            <svg class="ic icon-menu" aria-hidden="true"><use href="#icon-menu" /></svg>
+            <svg class="ic icon-close" aria-hidden="true"><use href="#icon-close" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ===== HERO ===== -->
+      <section class="hero" id="inicio">
+        <div class="hero-blob hero-blob-a" aria-hidden="true"></div>
+        <div class="hero-blob hero-blob-b" aria-hidden="true"></div>
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow reveal">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              Distribución local · Empacado al vacío
+            </p>
+            <h1 class="hero-title reveal">
+              Setas frescas, <em>de nuestra cosecha</em> a tu cocina
+            </h1>
+            <p class="hero-sub reveal">
+              Champiñones, orellanas y crimini en presentaciones de 250&nbsp;g,
+              500&nbsp;g y 1&nbsp;kg. Frescura garantizada, pedido por WhatsApp y
+              entrega en tu zona.
+            </p>
+            <div class="hero-cta reveal">
+              <a class="btn btn-wa btn-lg" id="cta-hero" href="#" target="_blank" rel="noopener">
+                <svg class="ic" aria-hidden="true"><use href="#icon-phone" /></svg>
+                Cotiza por WhatsApp
+              </a>
+              <a class="btn btn-ghost btn-lg" href="#productos">
+                Ver productos
+                <span class="ghost-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+            <ul class="trust-list reveal" aria-label="Beneficios destacados">
+              <li>
+                <svg class="ic ic-sm" aria-hidden="true"><use href="#icon-check" /></svg>
+                Frescura garantizada
+              </li>
+              <li>
+                <svg class="ic ic-sm" aria-hidden="true"><use href="#icon-snowflake" /></svg>
+                Cadena en frío
+              </li>
+              <li>
+                <svg class="ic ic-sm" aria-hidden="true"><use href="#icon-truck" /></svg>
+                Entrega local
+              </li>
+              <li>
+                <svg class="ic ic-sm" aria-hidden="true"><use href="#icon-layers" /></svg>
+                Porciones de buena medida
+              </li>
+            </ul>
+          </div>
+
+          <div class="hero-art reveal" aria-hidden="true">
+            <div class="art-card art-card-main">
+              <div class="art-tag">Recién empacado</div>
+              <svg class="mush mush-champ"><use href="#mush-champignon" /></svg>
+            </div>
+            <div class="art-card art-card-ore">
+              <svg class="mush mush-ore"><use href="#mush-orellana" /></svg>
+            </div>
+            <div class="art-card art-card-cri">
+              <svg class="mush mush-cri"><use href="#mush-crimini" /></svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== PRODUCTOS ===== -->
+      <section class="section" id="productos">
+        <div class="container">
+          <header class="section-head reveal">
+            <p class="eyebrow">Catálogo</p>
+            <h2 class="section-title">Nuestras setas</h2>
+            <p class="section-sub">
+              Empacados al vacío el mismo día de cosecha. Elige producto y
+              presentación y cotiza directo por WhatsApp.
+            </p>
+          </header>
+          <div class="product-grid" id="product-grid"><!-- render JS --></div>
+          <p class="note reveal" id="mayor-note"></p>
+        </div>
+      </section>
+
+      <!-- ===== BENEFICIOS ===== -->
+      <section class="section section-alt" id="beneficios">
+        <div class="container">
+          <header class="section-head reveal">
+            <p class="eyebrow">¿Por qué empacado al vacío?</p>
+            <h2 class="section-title">Máxima frescura, de la caja a tu mesa</h2>
+          </header>
+          <div class="benefit-grid" id="benefit-grid"><!-- render JS --></div>
+        </div>
+      </section>
+
+      <!-- ===== CÓMO PEDIR ===== -->
+      <section class="section" id="como-pedir">
+        <div class="container">
+          <header class="section-head reveal">
+            <p class="eyebrow">Proceso</p>
+            <h2 class="section-title">Pedir es fácil</h2>
+          </header>
+          <ol class="steps" id="steps"><!-- render JS --></ol>
+          <div class="cta-banner reveal">
+            <div class="cta-banner-text">
+              <h3>¿Listo para tu pedido de hoy?</h3>
+              <p>Cuéntanos qué necesitas y en minutos coordinamos tu entrega.</p>
+            </div>
+            <a class="btn btn-wa btn-lg" id="cta-steps" href="#" target="_blank" rel="noopener">
+              <svg class="ic" aria-hidden="true"><use href="#icon-phone" /></svg>
+              Escríbenos ahora
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== CLIENTES / QUIÉNES SOMOS ===== -->
+      <section class="section section-alt" id="clientes">
+        <div class="container">
+          <header class="section-head reveal">
+            <p class="eyebrow">A quién servimos</p>
+            <h2 class="section-title">Pensado para cocinas, locales y hogares</h2>
+          </header>
+          <div class="audience-grid" id="audience-grid"><!-- render JS --></div>
+        </div>
+      </section>
+
+      <!-- Testimonios -->
+      <section class="section" id="testimonios" aria-label="Testimonios">
+        <div class="container">
+          <header class="section-head reveal">
+            <h2 class="section-title">Lo que dicen nuestros clientes</h2>
+          </header>
+          <div class="quote-grid" id="quote-grid"><!-- render JS --></div>
+          <p class="note note-center reveal" id="quote-note"></p>
+        </div>
+      </section>
+
+      <!-- ===== ZONA ===== -->
+      <section class="section" id="zona">
+        <div class="container">
+          <div class="zona-card reveal">
+            <svg class="ic ic-lg zona-icon" aria-hidden="true"><use href="#icon-truck" /></svg>
+            <h2 class="section-title">¿Dónde entregamos?</h2>
+            <p>
+              Somos una distribuidora local: cubrimos restaurantes, tiendas,
+              fruver, mercados y hogares de la zona. Manejamos rutas de entrega
+              y recogida programada.
+            </p>
+            <a class="btn btn-wa" id="cta-zona" href="#" target="_blank" rel="noopener">
+              <svg class="ic" aria-hidden="true"><use href="#icon-phone" /></svg>
+              Consulta tu zona por WhatsApp
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <a class="brand" href="#inicio" aria-label="Distribuidora Setas, inicio">
+            <svg class="brand-mark" aria-hidden="true"><use href="#logo-mushroom" /></svg>
+            <span class="brand-text">
+              <span class="brand-name">Distribuidora Setas</span>
+              <span class="brand-tag">Setas frescas · Empacado al vacío</span>
+            </span>
+          </a>
+          <p class="footer-desc">
+            Champiñones, orellanas y crimini frescos, empacados al vacío, para
+            cocinas profesionales y hogares de la zona.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-title">Navegación</h3>
+          <ul class="footer-links">
+            <li><a href="#productos">Productos</a></li>
+            <li><a href="#beneficios">Beneficios</a></li>
+            <li><a href="#como-pedir">Cómo pedir</a></li>
+            <li><a href="#clientes">Quiénes somos</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-title">Contacto</h3>
+          <ul class="footer-links">
+            <li>
+              <a class="contact-link" id="footer-contact" href="#" target="_blank" rel="noopener">
+                <svg class="ic ic-sm" aria-hidden="true"><use href="#icon-phone" /></svg>
+                <span id="contact-phone">+57 301 641 9429</span>
+              </a>
+            </li>
+            <li>Pedidos por WhatsApp</li>
+            <li id="contact-hours">Atención: lunes a sábado</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="container">
+          <p>© <span id="year">2026</span> Distribuidora Setas. Todos los derechos reservados.</p>
+        </div>
+      </div>
+    </footer>
+
+  </body>
+</html>
