@@ -1,0 +1,2 @@
+# Cache de gh-pages (repo git incrustado, no versionar)
+node_modules/.cache/

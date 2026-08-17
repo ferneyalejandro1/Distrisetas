@@ -6,6 +6,8 @@ Landing page for **Distribuidora Setas** (local edible-mushroom distributor). Sp
 - `npm run dev` — dev server (access via `http://localhost:5173/`; vite binds IPv6, `127.0.0.1` may refuse).
 - `npm run build` — `tsc --noEmit && vite build` (typecheck + build; this is the verification step).
 - `npm run preview` — serve `dist`.
+- `npm run deploy` — runs `predeploy` (build) then `gh-pages -d dist`; publishes to the `gh-pages` branch for GitHub Pages. Site lives at `https://ferneyalejandro1.github.io/Distrisetas/`.
+- `push.bat` (Windows) — `git push -u origin main` helper.
 - No `lint`/`test`/`format` scripts exist.
 
 ## Architecture
@@ -13,6 +15,7 @@ Landing page for **Distribuidora Setas** (local edible-mushroom distributor). Sp
 - `src/data.ts` — **single source of content**: WhatsApp number, product copy/presentations, how-to steps, benefits, audience, testimonials, wa.me message templates.
 - `src/main.ts` — injects products/beneficios/pasos/audiencia/testimonios into blank containers in the HTML, wires WhatsApp hrefs, theme toggle, mobile menu + focus trap, scroll reveal.
 - `src/style.css` — all design tokens and styles.
+- `vite.config.ts` — sets `base: "/Distrisetas/"` (the repo is served from the `/Distrisetas/` sub-path on GitHub Pages). Keep this base when touching vite config; asset references in `index.html` are relative (`./favicon.svg`) for the same reason.
 
 ## Conventions
 - Content edits go in `src/data.ts`, not the HTML. CTA messages are built via `waLink()` with `encodeURIComponent`; anything mentionable in a WhatsApp message is edited in `MESSAGES`.
@@ -25,4 +28,4 @@ Landing page for **Distribuidora Setas** (local edible-mushroom distributor). Sp
 
 ## Environment quirks
 - This repo lives on a Windows drive mounted in WSL; node/npm run from Windows shims, so child processes can be odd. Don't background a dev server with `&` in a shell tool call without `setsid` + full fd redirect (`> log 2>&1 </dev/null`) — otherwise the shell tool call hangs on an open pipe.
-- Build output goes to `dist/` (gitignored-style build artifact; do not edit by hand).
+- Build output goes to `dist/`; `gh-pages -d dist` ships that folder to the `gh-pages` branch. `dist/` and `node_modules/` are committed to `main`; don't edit them by hand, just rebuild via `npm run build`. The only ignored path is `node_modules/.cache/` (gh-pages writes an embedded git clone there — never commit it).
